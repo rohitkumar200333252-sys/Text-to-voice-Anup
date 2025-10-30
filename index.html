@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Anup Voice 🎤</title>
+<style>
+  /* 🌙 Dark Theme */
+  body {
+    background:#000;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    padding:20px;
+  }
+  h2 { color:#00e0ff; }
+  textarea {
+    width:90%;
+    height:120px;
+    font-size:16px;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #555;
+    background:#111;
+    color:#fff;
+  }
+  select, button {
+    margin:10px;
+    padding:10px 15px;
+    font-size:16px;
+    border-radius:6px;
+    border:none;
+  }
+  select {
+    background:#111;
+    color:#fff;
+    border:1px solid #444;
+  }
+  button {
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+  }
+  button:hover { background:#1e7e34; }
+  audio {
+    margin-top:15px;
+    width:90%;
+  }
+  a {
+    color:#0dcaf0;
+    text-decoration:none;
+  }
+  a:hover { text-decoration:underline; }
+  .footer {
+    margin-top:30px;
+    font-size:13px;
+    color:#777;
+  }
+  pre {
+    text-align:left;
+    background:#111;
+    color:#0f0;
+    padding:10px;
+    border-radius:6px;
+    overflow:auto;
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+  <h2>🎤 Anup Voice</h2>
+  <p>Text → Speech → MP3 Download (Hindi + English)</p>
+
+  <textarea id="text" placeholder="यहाँ अपना टेक्स्ट लिखिए...">नमस्ते, यह हिंदी आवाज़ का उदाहरण है।</textarea><br>
+
+  <label for="voice">Voice चुनें:</label>
+  <select id="voice">
+    <option value="Aditi">Hindi Female (Aditi)</option>
+    <option value="Raveena">Hindi Female (Raveena)</option>
+    <option value="Brian">English Male (Brian)</option>
+    <option value="Emma">English Female (Emma)</option>
+  </select><br>
+
+  <button onclick="generateVoice()">🎧 आवाज़ बनाओ</button>
+
+  <div id="audioContainer"></div>
+
+  <div class="footer">
+    Made with ❤️ by Anup | Powered by Streamelements API
+  </div>
+
+  <hr style="margin:30px 0;border:1px dashed #333;">
+
+  <h3>📄 README (कैसे इस्तेमाल करें)</h3>
+  <pre>
+1️⃣ यह फाइल 'index.html' के नाम से सेव करें।
+2️⃣ मोबाइल में 'Files' ऐप या 'HTML Viewer' से खोलें।
+3️⃣ टेक्स्ट डालें → Voice चुनें → 🎧 आवाज़ बनाओ।
+4️⃣ नीचे आवाज़ सुनें या '⬇️ MP3 Download करें' से फाइल डाउनलोड करें।
+5️⃣ GitHub Pages पर चलाने के लिए:
+   🔹 GitHub → नया repo बनाओ (नाम: AnupVoice)
+   🔹 'index.html' अपलोड करो
+   🔹 Settings → Pages → Branch = main → Save
+   🔹 वेबसाइट लिंक खुलेगा:
+       👉 https://yourusername.github.io/AnupVoice
+  </pre>
+
+<script>
+async function generateVoice() {
+  const text = document.getElementById("text").value.trim();
+  const voice = document.getElementById("voice").value;
+  if (!text) return alert("कृपया कुछ टेक्स्ट लिखिए!");
+
+  document.getElementById("audioContainer").innerHTML = "⏳ आवाज़ बनाई जा रही है...";
+
+  try {
+    const apiUrl = `https://api.streamelements.com/kappa/v2/speech?voice=${voice}&text=${encodeURIComponent(text)}`;
+    const res = await fetch(apiUrl);
+    if (!res.ok) throw new Error("Server error");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+
+    document.getElementById("audioContainer").innerHTML = `
+      <audio controls src="${url}"></audio><br>
+      <a href="${url}" download="AnupVoice.mp3">⬇️ MP3 Download करें</a>
+    `;
+  } catch (e) {
+    document.getElementById("audioContainer").innerHTML = "⚠️ Error: आवाज़ नहीं बन पाई!";
+  }
+}
+</script>
+</body>
+</html>
